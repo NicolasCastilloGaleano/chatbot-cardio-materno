@@ -1,4 +1,4 @@
-"""Pruebas del apartado del profesional en la API web (HU-16, ADR 0022, fases 2 y 3)."""
+"""Pruebas del apartado del profesional en la API web (HU-19, ADR 0024, fases 2 y 3)."""
 
 import itertools
 from collections.abc import Iterator
@@ -31,7 +31,7 @@ from tests.unit.fakes import FakeClock, ScriptedAgent, make_user_conversations
 from tests.unit.test_clinician_review import DRAFT, NOTE, NOW, Clock, DraftModel, person
 
 KEY = "clave-de-prueba"
-# La interfaz solo atiende peticiones de la propia máquina (local_only.py, ADR 0022 de Juan).
+# La interfaz solo atiende peticiones de la propia máquina (local_only.py, ADR 0024 de Juan).
 LOCAL_URL = "http://127.0.0.1:8000"
 HEADERS = {"X-Clinician-Key": KEY}
 

@@ -1,4 +1,4 @@
-/* Apartado del profesional de salud (HU-16). Usa los colores de styles.css, que en la rama de integración solo carga esta página (pendiente: pasarla a base.css). */
+/* Apartado del profesional de salud (HU-19). Usa los colores de styles.css, que en la rama de integración solo carga esta página (pendiente: pasarla a base.css). */
 /* `display` de las reglas de abajo anularía el atributo `hidden`. */
 .key-form[hidden], .clinician-workspace[hidden], .notice[hidden] { display: none; }
 .key-form {

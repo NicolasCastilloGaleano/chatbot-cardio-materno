@@ -1,4 +1,4 @@
-"""Nota y borrador de respuesta para el profesional de salud (HU-16, ADR 0022).
+"""Nota y borrador de respuesta para el profesional de salud (HU-19, ADR 0024).
 
 El modelo de respuesta escribe con su propio conocimiento, porque la base no tenía
 información: por eso el borrador va marcado "sin respaldo de la base" y nunca llega a la

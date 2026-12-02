@@ -102,7 +102,7 @@ class ThreadingDelayedActions:
 
 
 class PeriodicTask:
-    """Ejecuta una acción cada cierto tiempo en un hilo propio (reenvío del profesional, HU-16).
+    """Ejecuta una acción cada cierto tiempo en un hilo propio (reenvío del profesional, HU-19).
 
     Un error se registra y la tarea sigue: la siguiente vuelta lo intenta de nuevo.
     """

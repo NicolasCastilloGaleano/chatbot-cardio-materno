@@ -10,7 +10,7 @@ from cardio_materno.domain.conversation import ChatMessage, ConversationThread, 
 THREAD_CONTEXT_TEMPLATE = "HILO ACTUAL (JSON):\n{thread_json}"
 NO_THREAD_CONTEXT = "HILO ACTUAL: no hay un hilo activo. Este mensaje inicia un hilo nuevo."
 CASE_CONTEXT_TEMPLATE = "CASO (análisis de este turno, JSON):\n{case_json}"
-# Cómo ve el modelo un mensaje del profesional de salud (HU-16).
+# Cómo ve el modelo un mensaje del profesional de salud (HU-19).
 CLINICIAN_PREFIX = "Profesional de salud:"
 
 
@@ -90,7 +90,7 @@ def for_model(message: ChatMessage) -> ChatMessage:
     """El mensaje tal como lo entiende el modelo.
 
     El modelo solo conoce los roles de sistema, usuario y asistente: un mensaje del
-    profesional de salud (HU-16) va como del asistente, con un prefijo que dice quién lo
+    profesional de salud (HU-19) va como del asistente, con un prefijo que dice quién lo
     escribió.
     """
     if message.role is not Role.CLINICIAN:

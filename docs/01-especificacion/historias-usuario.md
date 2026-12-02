@@ -1,10 +1,10 @@
 # Historias de usuario
 
-*Última actualización: 2026-11-16 (HU-18 nueva, apagada por defecto; HU-01, HU-16 y HU-17 del 2026-11-15)*
+*Última actualización: 2026-12-01 (el escalamiento al profesional pasa de HU-16 a HU-19; HU-18 del 2026-11-16; HU-01, HU-16 y HU-17 del 2026-11-15)*
 
 Formato: *Como [rol], quiero [acción], para [beneficio]*. Los criterios de aceptación van en Gherkin. El estado se sincroniza con el [backlog](../00-gestion/backlog.md) y la [trazabilidad](trazabilidad.md).
 
-> Borradores iniciales derivados de la propuesta. TODO: validar con los aliados.
+> Borradores iniciales derivados de la propuesta. Pendiente: validarlas con los aliados.
 
 ### HU-00: Conversación libre con el modelo por consola (prueba técnica)
 **Como** integrante del equipo de desarrollo, **quiero** escribir mensajes en la consola y recibir la respuesta del modelo de lenguaje local (Ollama), **para** verificar que la integración con el LLM funciona antes de construir el flujo clínico.
@@ -118,7 +118,7 @@ Estado: 🟡 Implementada y probada automáticamente (2026-11-15), **apagada por
 ### HU-02: Orientación en salud con evidencia
 **Como** gestante o cuidador, **quiero** hacer preguntas en mis propias palabras, **para** recibir información clara y confiable, respaldada por la base de conocimiento del proyecto.
 
-Notas técnicas (ADR 0008 y 0010): búsqueda híbrida sobre `knowledge/kb/entries.jsonl` (1.600 registros, validados para el prototipo por el líder del proyecto). Dos llamadas al agente: **análisis sin evidencia** (hilo, resumen, síntomas → filtro 2) y **respuesta con evidencia**. Solo evidencia para afirmaciones de salud.
+Notas técnicas (ADR 0008 y 0010): búsqueda híbrida sobre `knowledge/kb/entries.jsonl` (4.049 registros; el líder del proyecto validó los 1.600 iniciales para el prototipo y falta la validación clínica). Dos llamadas al agente: **análisis sin evidencia** (hilo, resumen, síntomas → filtro 2) y **respuesta con evidencia**. Solo evidencia para afirmaciones de salud.
 
 ```gherkin
 Escenario: Respuesta respaldada por evidencia
@@ -364,7 +364,7 @@ Estado: ✅ Verificada técnicamente en el PC de pruebas (2026-10-10). Reglas PR
 
 ### HU-05: Ruta de atención
 **Como** usuario con una alerta, **quiero** saber a dónde acudir en mi municipio, **para** recibir atención oportuna.
-Estado: ⏳ Borrador. TODO: criterios (dependen de RN-RUTA).
+Estado: ⏳ Borrador. Pendiente: criterios (dependen de las rutas de la DTS, RN-RUTA).
 
 ### HU-07: Control de alcance de la conversación
 **Como** responsable del servicio, **quiero** que el asistente solo atienda consultas de salud cardiovascular y materno-infantil, **para** que no se use para otros temas, sin descartar consultas reales que mencionen otros temas como contexto.
@@ -1050,11 +1050,13 @@ Riesgo: la consulta de búsqueda la reformula el análisis a partir del mensaje;
 
 Estado: ✅ Aprobada por Santiago Silva (2026-11-06). Verificada en el PC de pruebas el 2026-11-06 con la base real: 4 turnos en 2 categorías, sin datos personales. Mejora pendiente: el informe identifica cada registro descartado por su primera frase, que fuera de contexto puede confundir (p. ej., un aviso de urgencias); mostrar la pregunta del registro exige guardarla en la traza.
 
-### HU-16: Escalamiento al profesional de salud cuando no hay evidencia
+### HU-19: Escalamiento al profesional de salud cuando no hay evidencia
+> Numerada HU-16 al escribirse (2026-11-22). Como ese número ya era de la vista ciudadana, el 2026-11-28 pasó a HU-19 (ADR 0024 y 0025, antes 0022 y 0023 de la rama de Santiago).
+
 **Como** persona que consulta, **quiero** que un profesional de salud revise mi pregunta cuando el asistente no tiene información validada, **para** recibir una respuesta en el mismo chat.
 **Como** profesional de salud, **quiero** ver un resumen del caso y una sugerencia de respuesta, **para** aprobarla, modificarla o hablar directamente con la persona sin exponer mi número.
 
-Decisiones del usuario (2026-11-22): el número de WhatsApp se guarda solo mientras el caso está abierto, máximo 24 h (ADR 0023); la sugerencia es un borrador del modelo marcado "sin respaldo de la base"; el profesional entra con una clave única del `.env` y el portal sigue solo en el propio equipo; mientras espera, la persona recibe un aviso de que lo revisa un profesional. Diseño en el ADR 0022.
+Decisiones del usuario (2026-11-22): el número de WhatsApp se guarda solo mientras el caso está abierto, máximo 24 h (ADR 0025); la sugerencia es un borrador del modelo marcado "sin respaldo de la base"; el profesional entra con una clave única del `.env` y el portal sigue solo en el propio equipo; mientras espera, la persona recibe un aviso de que lo revisa un profesional. Diseño en el ADR 0024.
 
 ```gherkin
 Antecedentes:
@@ -1141,4 +1143,4 @@ Escenario: El número de WhatsApp no se conserva
 
 Fuera de alcance: avisar al profesional cuando llega un caso (B-016), cuentas por profesional, plantillas de WhatsApp para escribir después de 24 h y el uso con personas reales sin consentimiento (HU-01).
 
-Estado: 📝 Propuesta (2026-11-22), pendiente de revisión del equipo y del equipo clínico. Fases: 0 especificación, 1 dominio y creación del caso, 2 apartado del médico (aprobar y modificar), 3 contacto directo, 4 WhatsApp, 5 cierre. 🔄 Fase 1 implementada (2026-11-22): aviso de espera, un caso por persona y las exclusiones (alarmas, buscador no disponible). 🔄 Fase 2 implementada (2026-11-22): apartado `/medico` con la clave, resumen, conversación, borrador marcado, aprobar y modificar en chats de consola y web. 🔄 Fase 3 implementada (2026-11-22): contacto directo en chats de consola y web; las alarmas por palabras clave siguen saliendo durante el contacto. 🔄 Fase 4 implementada (2026-11-22): WhatsApp por el número del proyecto, con la dirección temporal del caso (ADR 0023). 🔄 Fase 5 (2026-11-22): guía del profesional y guion de prueba. **Falta verificar todo en el PC** con [el guion](../08-despliegue/prueba-escalamiento.md) antes de fusionar a `main`.
+Estado: 📝 Propuesta (2026-11-22), pendiente de revisión del equipo y del equipo clínico. Fases: 0 especificación, 1 dominio y creación del caso, 2 apartado del médico (aprobar y modificar), 3 contacto directo, 4 WhatsApp, 5 cierre. 🔄 Fase 1 implementada (2026-11-22): aviso de espera, un caso por persona y las exclusiones (alarmas, buscador no disponible). 🔄 Fase 2 implementada (2026-11-22): apartado `/medico` con la clave, resumen, conversación, borrador marcado, aprobar y modificar en chats de consola y web. 🔄 Fase 3 implementada (2026-11-22): contacto directo en chats de consola y web; las alarmas por palabras clave siguen saliendo durante el contacto. 🔄 Fase 4 implementada (2026-11-22): WhatsApp por el número del proyecto, con la dirección temporal del caso (ADR 0025). 🔄 Fase 5 (2026-11-22): guía del profesional y guion de prueba. **Falta verificar todo en el PC** con [el guion](../08-despliegue/prueba-escalamiento.md) antes de fusionar a `main`.

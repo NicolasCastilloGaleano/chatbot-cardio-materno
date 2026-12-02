@@ -1,6 +1,6 @@
 # Diccionario de datos
 
-*Última actualización: 2026-10-18 (esquema v2, ADR 0016)*
+*Última actualización: 2026-12-01 (esquema v2, ADR 0016)*
 
 Almacenamiento actual: archivos JSON en `THREADS_DIR` (por defecto `data/threads/`), uno por hilo (ADR 0006). La carpeta **no se versiona** (`.gitignore`).
 
@@ -72,7 +72,7 @@ Clase: `domain/knowledge.py::KnowledgeEntry`. Contenido versionado en git; el í
 |---|---|---|---|---|
 | `id` | string (SHA-256 del piloto) | Identificador estable | No | `91d3…` |
 | `domain` | enum | `materno_infantil` o `cardiovascular` | No | `cardiovascular` |
-| `category` | string | Una de 8 categorías por dominio | No | `Presión arterial y riesgo cardiovascular` |
+| `category` | string | Una de las 47 categorías de la base | No | `Presión arterial y riesgo cardiovascular` |
 | `focus` | enum | `Indagar` o `Solucionar` | No | `Solucionar` |
 | `question` | string | Pregunta tipo | No | `Tengo hipertensión… ¿por qué necesito controles?` |
 | `answer` | string | Respuesta (390–710 caracteres) generada con IA y validada para el prototipo | No | — |
@@ -143,11 +143,11 @@ Clase: `domain/user.py::User`.
 | `channel` | enum | No | Canal de destino | No |
 | `user_id` | string (UUID) | No | Destinatario | No |
 | `thread_id` | string (UUID) | Sí | Hilo del turno, si lo hubo | No |
-| `kind` | enum | No | `respuesta`, `aviso`, `error` o `profesional` (mensaje del profesional reenviado, HU-16) | No |
+| `kind` | enum | No | `respuesta`, `aviso`, `error` o `profesional` (mensaje del profesional reenviado, HU-19) | No |
 | `channel_message_id` | string | No | Identificador que devolvió el canal | No |
 | `created_at` | ISO 8601 | No | Envío | No |
 
-### Tabla: `clinical_cases` (HU-16, ADR 0022, esquema v4 en la rama de integración; v3 en la rama de Santiago)
+### Tabla: `clinical_cases` (HU-19, ADR 0024, esquema v4)
 | Campo | Tipo | Descripción |
 |---|---|---|
 | `id` | TEXT, clave | Identificador del caso |
@@ -165,7 +165,7 @@ En `messages.role` se agrega `clinician`: mensaje de un profesional de salud en 
 
 Cada lado escribe solo sus campos (fase 3): el turno de la persona, `notified`, `gap_count`, `snapshot_json` y `expires_at`, y solo si `status` no cambió; el profesional, `status`, `closed_at`, `draft_text`, `draft_status` y `draft_note`, con la condición de que `status` siga siendo el que leyó.
 
-### Tabla: `case_addresses` (HU-16, ADR 0023, esquema v5 en la rama de integración; v4 en la rama de Santiago)
+### Tabla: `case_addresses` (HU-19, ADR 0025, esquema v5)
 | Campo | Tipo | Descripción |
 |---|---|---|
 | `case_id` | TEXT, clave → `clinical_cases.id` | Caso abierto al que pertenece la dirección |
@@ -173,7 +173,7 @@ Cada lado escribe solo sus campos (fase 3): el turno de la persona, `notified`, 
 | `reply_to` | TEXT | **Dato personal:** número de WhatsApp (`wa_id`). Solo mientras el caso esté abierto y en la ventana de 24 h; se borra al cerrar o vencer |
 | `updated_at` | TEXT (ISO 8601) | Último mensaje de la persona que la renovó |
 
-### Tabla: `clinician_outbox` (HU-16, ADR 0022, esquema v5 en la rama de integración; v4 en la rama de Santiago)
+### Tabla: `clinician_outbox` (HU-19, ADR 0024, esquema v5)
 | Campo | Tipo | Descripción |
 |---|---|---|
 | `id` | INTEGER, clave | Orden de envío |

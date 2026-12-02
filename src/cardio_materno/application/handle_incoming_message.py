@@ -66,7 +66,7 @@ class ChannelPorts:
         log: Registro de mensajes recibidos y enviados.
         sender: Envío por el canal.
         delayed: Programación del aviso de espera.
-        addresses: Dirección temporal de los casos del profesional (HU-16, ADR 0023); None
+        addresses: Dirección temporal de los casos del profesional (HU-19, ADR 0025); None
             si el canal no la guarda.
     """
 
@@ -166,7 +166,7 @@ class HandleIncomingMessage:
         self._mark(message, InboundStatus.CONSENT)
 
     def _remember_address(self, message: IncomingMessage, user_id: str, result: TurnResult) -> None:
-        """Guarda o renueva la dirección si el turno tocó un caso del profesional (ADR 0023)."""
+        """Guarda o renueva la dirección si el turno tocó un caso del profesional (ADR 0025)."""
         addresses = self._ports.addresses
         if addresses is not None and result.escalated_case_id is not None:
             addresses.remember(
@@ -228,7 +228,7 @@ class HandleIncomingMessage:
     def _deliver_reply(self, message: IncomingMessage, user_id: str, result: TurnResult) -> None:
         """Envía la respuesta en las partes que hagan falta (nada si quedó vacía).
 
-        En contacto directo con un profesional (HU-16) el asistente no responde: la respuesta
+        En contacto directo con un profesional (HU-19) el asistente no responde: la respuesta
         está vacía, salvo el aviso de una alarma.
         """
         if not result.reply:

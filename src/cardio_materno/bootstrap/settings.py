@@ -134,7 +134,7 @@ class ConversationSettings:
         care_access: `CARE_ACCESS_MODE`, cómo participa la regla de acceso (ADR 0023).
         care_access_file: Catálogo de datos de acceso (`CARE_ACCESS_FILE`).
         public_info_file: Información pública de emergencias (`PUBLIC_INFO_FILE`).
-        escalation: `ESCALATION_MODE`, escalamiento al profesional (HU-16, ADR 0022).
+        escalation: `ESCALATION_MODE`, escalamiento al profesional (HU-19, ADR 0024).
         escalation_window_hours: `ESCALATION_WINDOW_HOURS`, horas hasta que vence un caso.
     """
 
@@ -370,7 +370,7 @@ class WebSettings:
         port: Puerto TCP.
         page_size: Mensajes por página al abrir un chat o subir con el scroll.
         poll_seconds: Cada cuánto la interfaz busca mensajes nuevos.
-        clinician_access_key: Clave del apartado del profesional (HU-16); vacía, no existe.
+        clinician_access_key: Clave del apartado del profesional (HU-19); vacía, no existe.
     """
 
     host: str
@@ -464,7 +464,7 @@ class WhatsAppSettings:
         max_pending: Mensajes en cola antes de pedir a Meta que reintente.
         log_level: Nivel de los registros del proceso.
         persistence: Base SQLite e inactividad.
-        outbox_poll_seconds: Cada cuánto se envían los mensajes del profesional (HU-16).
+        outbox_poll_seconds: Cada cuánto se envían los mensajes del profesional (HU-19).
     """
 
     token: str

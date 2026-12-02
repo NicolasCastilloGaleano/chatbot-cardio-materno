@@ -298,7 +298,7 @@ class FakeTimer:
 
 
 class InMemoryCaseRepository:
-    """Casos de una persona en memoria (HU-16)."""
+    """Casos de una persona en memoria (HU-19)."""
 
     def __init__(self) -> None:
         self.cases: dict[str, ClinicalCase] = {}

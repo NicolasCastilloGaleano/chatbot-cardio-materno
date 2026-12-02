@@ -1,4 +1,4 @@
-"""Reenvío por WhatsApp de los mensajes del profesional (HU-16, ADR 0022 y 0023).
+"""Reenvío por WhatsApp de los mensajes del profesional (HU-19, ADR 0024 y 0025).
 
 Corre en el proceso de WhatsApp, cada pocos segundos. Toma lo que el profesional dejó en la
 bandeja de salida y lo envía por el número del proyecto, con la etiqueta "Profesional de

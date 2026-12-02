@@ -2,7 +2,7 @@
 
 - **Estado:** Aceptado
 - **Fecha:** 2026-10-10
-- **Decisores:** Nicolas Castillo Galeano (equipo de desarrollo). El contenido de la base fue aceptado como validado para el prototipo por **Miguel, líder del proyecto** (TODO: apellido).
+- **Decisores:** Nicolas Castillo Galeano (equipo de desarrollo). El contenido de la base fue aceptado como validado para el prototipo por **Miguel Meñaca, líder del proyecto**.
 - **Relacionado:** ADR 0004 (reglas deterministas), ADR 0006 (hilos), ADR 0007 (alarmas con doble filtro).
 
 ## Contexto

@@ -1,4 +1,4 @@
-"""Puertos del reenvío por WhatsApp de los mensajes del profesional (HU-16, ADR 0023).
+"""Puertos del reenvío por WhatsApp de los mensajes del profesional (HU-19, ADR 0025).
 
 El profesional escribe desde la interfaz web, pero el que envía por WhatsApp es otro proceso.
 Por eso el mensaje pasa por una bandeja de salida en la base compartida. El número de la
@@ -41,7 +41,7 @@ class OutboxItem:
 
 
 class CaseAddressBook(Protocol):
-    """Dirección temporal de la persona, del lado del canal (ADR 0023)."""
+    """Dirección temporal de la persona, del lado del canal (ADR 0025)."""
 
     def remember(self, case_id: str, user_id: str, reply_to: str, now: datetime) -> None:
         """Guarda o renueva la dirección, solo si el caso está abierto y se le avisó."""

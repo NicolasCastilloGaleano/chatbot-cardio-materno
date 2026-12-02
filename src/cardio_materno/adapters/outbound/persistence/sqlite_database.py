@@ -95,7 +95,7 @@ SCHEMA_V3: tuple[str, ...] = (
     "ALTER TABLE users ADD COLUMN research_consent TEXT NOT NULL DEFAULT 'pendiente'",
     "ALTER TABLE users ADD COLUMN research_at TEXT",
 )
-# v4 (HU-16, ADR 0022 de la rama de Santiago): casos escalados a un profesional de salud.
+# v4 (HU-19, ADR 0024 de la rama de Santiago): casos escalados a un profesional de salud.
 # Un caso abierto por persona.
 SCHEMA_V4: tuple[str, ...] = (
     """CREATE TABLE clinical_cases (
@@ -116,7 +116,7 @@ SCHEMA_V4: tuple[str, ...] = (
     """CREATE UNIQUE INDEX one_open_case_per_user ON clinical_cases(user_id)
         WHERE status IN ('pendiente', 'en_contacto')""",
 )
-# v5 (HU-16, ADR 0023 de la rama de Santiago): dirección temporal de WhatsApp de un caso
+# v5 (HU-19, ADR 0025 de la rama de Santiago): dirección temporal de WhatsApp de un caso
 # abierto y bandeja de salida de los mensajes del profesional. La dirección se borra al
 # cerrar o vencer el caso.
 SCHEMA_V5: tuple[str, ...] = (
@@ -139,7 +139,7 @@ SCHEMA_V5: tuple[str, ...] = (
     )""",
     "CREATE INDEX clinician_outbox_by_status ON clinician_outbox(status, id)",
 )
-# v6 (HU-16, prompt del borrador v2): nota del modelo solo para el profesional. Agrega una
+# v6 (HU-19, prompt del borrador v2): nota del modelo solo para el profesional. Agrega una
 # columna con valor por defecto: no toca ni borra datos existentes.
 SCHEMA_V6: tuple[str, ...] = (
     "ALTER TABLE clinical_cases ADD COLUMN draft_note TEXT NOT NULL DEFAULT ''",

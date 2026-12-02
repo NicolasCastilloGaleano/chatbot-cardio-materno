@@ -1,4 +1,4 @@
-"""Pruebas del escalamiento al profesional en el servicio (HU-16, ADR 0022, fase 1)."""
+"""Pruebas del escalamiento al profesional en el servicio (HU-19, ADR 0024, fase 1)."""
 
 from dataclasses import replace
 from typing import Any

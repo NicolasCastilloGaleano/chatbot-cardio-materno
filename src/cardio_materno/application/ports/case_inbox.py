@@ -1,4 +1,4 @@
-"""Puerto de la bandeja de casos del profesional de salud (HU-16, ADR 0022).
+"""Puerto de la bandeja de casos del profesional de salud (HU-19, ADR 0024).
 
 A diferencia de `CaseRepository`, que ve solo los casos de una persona, la bandeja ve los
 casos de todas: la usa el apartado del médico. Los cambios de estado son optimistas

@@ -1,4 +1,4 @@
-// Apartado del profesional de salud (HU-16, ADR 0022). Todo el texto se pinta con textContent:
+// Apartado del profesional de salud (HU-19, ADR 0024). Todo el texto se pinta con textContent:
 // los mensajes de la persona y el borrador nunca se interpretan como HTML.
 "use strict";
 

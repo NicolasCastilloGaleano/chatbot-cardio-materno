@@ -1,4 +1,4 @@
-"""Pruebas de la revisión de casos por el profesional (HU-16, ADR 0022, fase 2)."""
+"""Pruebas de la revisión de casos por el profesional (HU-19, ADR 0024, fase 2)."""
 
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field, replace

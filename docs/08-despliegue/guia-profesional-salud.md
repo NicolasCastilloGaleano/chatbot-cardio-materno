@@ -1,8 +1,8 @@
-# Guía del profesional de salud: casos escalados (HU-16)
+# Guía del profesional de salud: casos escalados (HU-19)
 
 *Última actualización: 2026-11-22*
 
-Esta guía es para la persona del equipo de salud que atiende los casos que el asistente no pudo responder. Describe el prototipo: **solo se usa con usuarios de prueba** hasta que estén el consentimiento (HU-01), la validación clínica del borrador y una autenticación real (ADR 0022).
+Esta guía es para la persona del equipo de salud que atiende los casos que el asistente no pudo responder. Describe el prototipo: **solo se usa con usuarios de prueba** hasta que estén el consentimiento (HU-01), la validación clínica del borrador y una autenticación real (ADR 0024).
 
 ## 1. Qué es un caso
 Cuando la base de conocimiento no tiene información para orientar a una persona, el asistente no inventa una respuesta. Le avisa que **un profesional de salud está revisando su consulta** y que, si empeora, acuda a urgencias o llame al 123. Ese turno abre un **caso** para ti.

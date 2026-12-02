@@ -1,6 +1,6 @@
 # Operación y mantenimiento
 
-*Última actualización: 2026-10-11*
+*Última actualización: 2026-12-01*
 
 ## Diagnóstico de latencia (PC de pruebas)
 Cada turno en alcance hace hasta **tres solicitudes a Ollama**: análisis (LLM), embedding de la consulta (RAG) y respuesta (LLM). La línea `[tiempos …]` muestra cuánto tarda cada una.
@@ -91,4 +91,4 @@ Para decidir qué modelo usa cada etapa:
 **Decisión vigente (ADR 0011, aceptado el 2026-10-12):** análisis `mistral-small3.1:24b`, respuesta `qwen3:8b` sin razonamiento y umbral del RAG 0,50 (ver `.env.example`). Medida: alcance 9/9, filtro 2 16/18 y turno p50 de 46,5 s. Para reevaluar (con otro modelo o con otro hardware), repetir la comparación con la combinación nueva frente a esta.
 
 ## Pendiente
-TODO al desplegar: healthcheck, logs, rotación de secretos, actualización de la base de conocimiento y de las reglas clínicas, y respaldo de datos.
+Pendiente al desplegar: healthcheck, logs, rotación de secretos, actualización de la base de conocimiento y de las reglas clínicas, y respaldo de datos.

@@ -1,11 +1,12 @@
-# ADR 0022: Escalamiento al profesional de salud cuando no hay evidencia
+# ADR 0024: Escalamiento al profesional de salud cuando no hay evidencia
 
 - **Estado:** Propuesto (2026-11-22). Las decisiones de producto las tomó Santiago Silva; falta la revisión del equipo y del equipo clínico
 - **Fecha:** 2026-11-22
 - **Decisores:** equipo del proyecto y equipo clínico. La IA propone; el equipo decide (AGENTS.md §5)
 - **Modifica:** ADR 0010 (nunca se muestra una afirmación de salud sin respaldo verificable) y ADR 0016 (la web no escribe en chats de WhatsApp)
-- **Relacionado:** ADR 0023 (dirección temporal de WhatsApp), HU-15 y `application/gaps.py` (vacíos), B-016 (aviso al equipo de salud)
-- **Historia:** HU-16 (B-037)
+- **Relacionado:** ADR 0025 (dirección temporal de WhatsApp), HU-15 y `application/gaps.py` (vacíos), B-016 (aviso al equipo de salud)
+- **Historia:** HU-19 (B-043)
+- **Renumeración (2026-11-28):** se escribió como ADR 0022 en la rama de Santiago; al integrarla con la rama de Juan, que ya usaba ese número, pasó a ADR 0024. La historia pasó de HU-16 a HU-19 y el ítem del backlog de B-037 a B-043.
 
 ## Contexto
 Cuando la base no tiene información para orientar, el asistente responde con la abstención ("No tengo información validada…") o con el cierre honesto de la indagación, y la conversación termina ahí. El informe de vacíos (HU-15) muestra que esos casos existen: comida y presión arterial, ardor de estómago, dolor de brazo. La persona se queda sin respuesta, y nadie del equipo de salud se entera.
@@ -52,7 +53,7 @@ Restricciones:
 
 **Ajuste del 2026-11-23 (nota + borrador, decisión de Nicolas Castillo Galeano):** el borrador v1 salía genérico: solo con el resumen, sin diagnósticos y con la EPS y el 123 obligatorios, el modelo repetía el caso con textos fijos. El prompt `clinician_draft_prompt_v2.md` pide dos textos: una **nota solo para el profesional** (posibles explicaciones a considerar, qué preguntar o confirmar y qué signos de alarma descartar; advierte que el resumen puede traer datos que solo se le preguntaron a la persona) y un **borrador para la persona**, más concreto, con cuidados generales sin medicamentos y los signos de alarma del caso. La nota se guarda en `clinical_cases.draft_note` (esquema v6) y **nunca se envía**: aprobar entrega solo el borrador. Las hipótesis de la nota son una propuesta para el profesional, no una decisión: la alarma y la ruta siguen en las reglas (ADR 0004). Pendiente de revisión clínica y de Santiago, autor de este ADR. El mismo día se agregó **Regenerar borrador** (`ClinicianReview.regenerate_draft`, `POST /api/clinician/cases/{id}/redraft`): reemplaza el borrador y la nota de un caso abierto; si el modelo falla, conserva los anteriores (502).
 
-**Fase 5 (2026-11-22):** cierre documental. [Guía del profesional](../../08-despliegue/guia-profesional-salud.md), [guion de prueba de punta a punta](../../08-despliegue/prueba-escalamiento.md), [flujo del caso](../../03-procesos/flujos/flujo-escalamiento.md), protección de datos y riesgo R-14. **Pendiente para aceptar el ADR:** la prueba en el PC con el número de prueba de Meta, la revisión del equipo clínico (prompt del borrador, textos de espera y el filtro 2 durante el contacto) y el consentimiento (HU-01).
+**Fase 5 (2026-11-22):** cierre documental. [Guía del profesional](../../08-despliegue/guia-profesional-salud.md), [guion de prueba de punta a punta](../../08-despliegue/prueba-escalamiento.md), [flujo del caso](../../03-procesos/flujos/flujo-escalamiento.md), protección de datos y riesgo R-15. **Pendiente para aceptar el ADR:** la prueba en el PC con el número de prueba de Meta, la revisión del equipo clínico (prompt del borrador, textos de espera y el filtro 2 durante el contacto) y el consentimiento (HU-01).
 
 ## Alternativas consideradas
 | Alternativa | Pros | Contras |

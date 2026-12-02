@@ -1,6 +1,6 @@
 # Protección de datos personales
 
-*Última actualización: 2026-11-22*
+*Última actualización: 2026-12-01*
 
 Marco: **Ley 1581 de 2012** (Habeas Data), Decreto 1377 de 2013 y **Res. 2654 de 2019** (telesalud). Los datos de salud son **datos sensibles**.
 
@@ -36,7 +36,7 @@ Marco: **Ley 1581 de 2012** (Habeas Data), Decreto 1377 de 2013 y **Res. 2654 de
 - `USER_ID_HASH_SECRET` va en `.env` y se respalda junto con la base: si se pierde, las personas quedan desligadas de su historial.
 - Esta fase es solo con números de prueba del equipo. El consentimiento (HU-01) es obligatorio antes de atender a personas reales.
 
-## Escalamiento al profesional de salud (HU-16, ADR 0022 y 0023)
+## Escalamiento al profesional de salud (HU-19, ADR 0024 y 0025)
 - **Quién ve qué:** el profesional ve en `/medico` el resumen clínico del caso y los últimos mensajes de la persona (datos de salud). Nunca ve el número ni el nombre: el caso se identifica con un prefijo de su id.
 - **Acceso:** una clave compartida (`CLINICIAN_ACCESS_KEY`) en una interfaz que solo escucha en la propia máquina. No registra qué profesional actuó. Sirve para el prototipo, no para un piloto.
 - **Al modelo solo va el resumen:** el borrador se escribe a partir del resumen clínico (`snapshot_json`), sin los mensajes de la persona. Los mensajes del profesional llegan al modelo como del asistente, con el prefijo "Profesional de salud:".
@@ -49,7 +49,7 @@ Marco: **Ley 1581 de 2012** (Habeas Data), Decreto 1377 de 2013 y **Res. 2654 de
 - Las pruebas de consola pueden correr en MareNostrum 5 ([guía](../08-despliegue/marenostrum5.md)). Los servidores están en España y la carpeta del proyecto (GPFS) es compartida por el grupo `bsc08`.
 - Allí solo se usan **datos sintéticos** del equipo: no se sube la base `data/cardio_materno.db` del PC de pruebas ni el `.env` con los secretos de WhatsApp. La base de MN5 se crea vacía.
 - No se usan los canales con personas (WhatsApp) en MN5.
-- TODO: si algún día se procesan allí datos de personas reales, se requiere la autorización correspondiente a una transferencia internacional (Ley 1581, art. 26).
+- Pendiente: si algún día se procesan allí datos de personas reales, se requiere la autorización correspondiente a una transferencia internacional (Ley 1581, art. 26).
 
 ## Consentimiento y minimización (ADR 0022, 2026-11-15)
 - **Consentimiento (HU-01):** con `CONSENT_MODE=requerido`, WhatsApp y la vista ciudadana no procesan ni guardan nada hasta que la persona acepta; se guarda el estado y su fecha. Está **apagado por defecto** hasta que se apruebe el texto. Con personas reales es obligatorio activarlo.
@@ -75,10 +75,10 @@ Lo que una persona cuenta sobre su afiliación, sus dificultades para atenderse 
 - La información general de emergencias (`/api/public/emergency`) se entrega sin sesión y sin recibir ningún dato.
 
 ## Pendientes
-- TODO: borrar los códigos ya guardados de quien retira la autorización para informes (hoy deja de contar, pero siguen en sus trazas).
-- TODO: ofrecer la autorización para informes también en WhatsApp, cuando se apruebe su texto.
-- TODO: revisar los patrones de minimización y aprobar los textos del consentimiento (pendientes 9 y 14).
-- TODO: cifrado de la base SQLite y control de acceso si la interfaz deja de ser local.
-- TODO: texto del aviso de privacidad validado por los aliados.
-- TODO: política de retención y eliminación (incluye borrar todos los datos de un usuario a petición suya).
-- TODO: autorización de los aliados si alguna vez se usan datos reales con servicios de IA.
+- Pendiente: borrar los códigos ya guardados de quien retira la autorización para informes (hoy deja de contar, pero siguen en sus trazas).
+- Pendiente: ofrecer la autorización para informes también en WhatsApp, cuando se apruebe su texto.
+- Pendiente: revisar los patrones de minimización y aprobar los textos del consentimiento (pendientes 9 y 14).
+- Pendiente: cifrado de la base SQLite y control de acceso si la interfaz deja de ser local.
+- Pendiente: texto del aviso de privacidad validado por los aliados.
+- Pendiente: política de retención y eliminación (incluye borrar todos los datos de un usuario a petición suya).
+- Pendiente: autorización de los aliados si alguna vez se usan datos reales con servicios de IA.

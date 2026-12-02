@@ -108,7 +108,7 @@ class ChatLocks:
 
 @dataclass(frozen=True)
 class ClinicianAccess:
-    """Apartado del profesional de salud (HU-16): sus casos y la clave que exige la API.
+    """Apartado del profesional de salud (HU-19): sus casos y la clave que exige la API.
 
     Attributes:
         review: Casos del profesional.
@@ -127,7 +127,7 @@ class WebServices:
         chats: Chats directos de consola y web (crear, escribir, liberar).
         citizen: Conversación propia de una persona, con su consentimiento.
         audit: Lectura de los chats y las alertas de todos los canales.
-        clinician: Apartado del profesional (HU-16); None si no hay clave configurada.
+        clinician: Apartado del profesional (HU-19); None si no hay clave configurada.
     """
 
     chats: DirectChat
@@ -227,7 +227,7 @@ def _add_chat_routes(
 
 
 def _add_clinician(app: FastAPI, services: WebServices) -> None:
-    """Registra el apartado del profesional (HU-16) si hay clave configurada."""
+    """Registra el apartado del profesional (HU-19) si hay clave configurada."""
     clinician = services.clinician
     if clinician is not None:
         page = STATIC_DIR / "medico.html"

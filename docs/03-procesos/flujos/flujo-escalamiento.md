@@ -1,8 +1,8 @@
-# Flujo del escalamiento al profesional de salud (HU-16)
+# Flujo del escalamiento al profesional de salud (HU-19)
 
 *Última actualización: 2026-11-22*
 
-Ciclo de vida de un caso (ADR 0022) y de la dirección temporal de WhatsApp (ADR 0023). Las transiciones están en `domain/escalation.py::TRANSITIONS`.
+Ciclo de vida de un caso (ADR 0024) y de la dirección temporal de WhatsApp (ADR 0025). Las transiciones están en `domain/escalation.py::TRANSITIONS`.
 
 ```mermaid
 stateDiagram-v2

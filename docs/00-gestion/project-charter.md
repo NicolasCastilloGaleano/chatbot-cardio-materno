@@ -1,6 +1,6 @@
 # Project Charter
 
-*Última actualización: 2026-10-09*
+*Última actualización: 2026-12-01*
 
 ## Identificación
 | Campo | Valor |
@@ -8,12 +8,13 @@
 | Proyecto marco | Herramienta tecnológica para la apropiación social del conocimiento en salud cardiovascular y materno‑infantil para el fortalecimiento de la salud familiar en comunidades de Caldas (Convocatoria Minciencias 2025) |
 | Alcance de este repositorio | **Objetivo Específico 2**: aplicativo de software funcional (TRL 5), culturalmente pertinente, para apoyar la toma de decisiones en salud familiar |
 | Curso | Proyecto Integrador II, Universidad de Caldas (ago–dic 2026) |
-| Entidades aliadas | Fundación Soy Mujer en la Ciencia; Dirección Territorial de Salud de Caldas; Thynk Unlimited |
+| Entidades aliadas | Fundación Soy Mujer en la Ciencia; Dirección Territorial de Salud de Caldas |
+| Líder del proyecto | Miguel Meñaca |
 | Investigadores | Dolly Magnolia González Hoyos, PhD (salud materno‑infantil); Andrés Paolo Castaño, PhD (investigador principal); Carlos Alberto Ruiz, PhD |
 | Equipo de desarrollo | Nicolas Castillo Galeano, Juan Felipe Montanchez Botina, Santiago Silva Guarnizo |
 
 ## Problema
-Caldas presenta brechas en salud cardiovascular (las enfermedades CV causaron el 16,8 % de las muertes en 2024) y en salud materno‑infantil (mortalidad infantil de 10,6 por 1.000 nacidos vivos en 2024, con picos en áreas rurales y pobres). Las comunidades tienen acceso limitado a información confiable, oportuna y culturalmente pertinente sobre signos de alarma y rutas de atención.
+Caldas presenta brechas en salud cardiovascular (las enfermedades isquémicas del corazón causaron el 17 % de las 273.772 muertes de 2024 en Colombia) y en salud materno‑infantil (mortalidad infantil de 10,6 por 1.000 nacidos vivos en 2024, con picos en áreas rurales y pobres). Las comunidades tienen acceso limitado a información confiable, oportuna y culturalmente pertinente sobre signos de alarma y rutas de atención.
 
 ## Objetivo del MVP
 Un asistente conversacional de **teleorientación** que:
@@ -33,11 +34,12 @@ Un asistente conversacional de **teleorientación** que:
 
 ## Alcance
 - **In scope:** orientación, detección de signos de alarma por reglas, direccionamiento a rutas, canales consola/Telegram/WhatsApp y registro anonimizado de interacciones para métricas.
-- **Out of scope:** diagnóstico, prescripción, historia clínica, agendamiento real con IPS (TODO: confirmar) y app móvil nativa (TODO: confirmar con aliados).
+- **Out of scope:** diagnóstico, prescripción, historia clínica, agendamiento real con IPS (por confirmar) y app móvil nativa (por confirmar).
 
-## Criterios de éxito (TODO: acordar métricas con los aliados)
+## Criterios de éxito
+El documento formal (01 Project Charter de la entrega, §4.3) tiene las metas completas, acordadas con el líder del proyecto.
 - El 100 % de los signos de alarma definidos por el equipo clínico se detectan en las pruebas de referencia.
-- La validación con usuarios de la comunidad y expertos (actividad 2.5) arroja satisfacción ≥ TODO.
+- La validación con usuarios de la comunidad y expertos (actividad 2.5) arroja satisfacción ≥ 4,0 (escala de 1 a 5).
 - El MVP está desplegado en un ambiente de pruebas (Docker).
 
 ## Restricciones
@@ -46,4 +48,4 @@ Un asistente conversacional de **teleorientación** que:
 - Calendario de 16 semanas (ver los lineamientos, §7).
 
 ## Firmas
-TODO: firma de la entidad aliada y del docente.
+El documento formal (01 Project Charter de la entrega) está firmado por Miguel Meñaca (líder del proyecto) y el equipo de desarrollo. Falta la firma del docente orientador.

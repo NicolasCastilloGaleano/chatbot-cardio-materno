@@ -1,4 +1,4 @@
-"""Puerto de los casos escalados a un profesional de salud (HU-16, ADR 0022).
+"""Puerto de los casos escalados a un profesional de salud (HU-19, ADR 0024).
 
 Como los hilos (ADR 0015), cada persona recibe un repositorio acotado a sus casos: el servicio
 de conversación nunca ve los casos de otra persona.

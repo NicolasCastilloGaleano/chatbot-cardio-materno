@@ -1,6 +1,6 @@
 # Playbook de orquestación de IA
 
-*Última actualización: 2026-10-09*
+*Última actualización: 2026-12-01*
 
 Documenta cómo el equipo usa agentes de IA en el desarrollo: qué se delega, con qué herramienta, con qué entrada y qué verificación humana es obligatoria (Lineamientos §3.2 y §5). Se revisa en cada Sprint Planning.
 
@@ -14,11 +14,11 @@ Documenta cómo el equipo usa agentes de IA en el desarrollo: qué se delega, co
 ## 2. Matriz de delegación
 | Tarea | Herramienta / agente | Entrada | Verificación humana obligatoria | Responsable |
 |---|---|---|---|---|
-| Estructura del repositorio y documentación base | Claude Code | Lineamientos PI II + propuesta del proyecto | Revisión de AGENTS.md y de los ADR por el equipo | TODO |
-| Implementación de casos de uso y adaptadores | Claude Code | HU + criterios de aceptación + AGENTS.md | Code review + pruebas pasando | TODO |
-| Pruebas unitarias y conversacionales | Claude Code | Criterios de aceptación en Gherkin | Revisar que las pruebas validen el criterio (no triviales) | TODO |
-| Redacción de documentación técnica | Claude Code | Código + matriz de impacto | Lectura y prueba de las instrucciones en un entorno limpio | TODO |
-| Prompts del LLM del producto | Claude Code (borrador) | Reglas RN-xx + guía de tono cultural | Evaluación con conversaciones de referencia + revisión clínica | TODO |
+| Estructura del repositorio y documentación base | Claude Code | Lineamientos PI II + propuesta del proyecto | Revisión de AGENTS.md y de los ADR por el equipo | Equipo de desarrollo (los tres integrantes) |
+| Implementación de casos de uso y adaptadores | Claude Code | HU + criterios de aceptación + AGENTS.md | Code review + pruebas pasando | Equipo de desarrollo (los tres integrantes) |
+| Pruebas unitarias y conversacionales | Claude Code | Criterios de aceptación en Gherkin | Revisar que las pruebas validen el criterio (no triviales) | Equipo de desarrollo (los tres integrantes) |
+| Redacción de documentación técnica | Claude Code | Código + matriz de impacto | Lectura y prueba de las instrucciones en un entorno limpio | Equipo de desarrollo (los tres integrantes) |
+| Prompts del LLM del producto | Claude Code (borrador) | Reglas RN-xx + guía de tono cultural | Evaluación con conversaciones de referencia + revisión clínica | Equipo de desarrollo (los tres integrantes) |
 | Base de conocimiento del RAG (1.600 registros) | ChatGPT Work (fuera de este repositorio) | Trabajo intensivo por categoría con búsqueda de fuentes | Aceptada por el líder del proyecto (Miguel) como validada **para el prototipo**; validación clínica pendiente para usuarios reales (B-019) | Líder del proyecto |
 | Reglas clínicas y signos de alarma | Claude Code **solo redacta un borrador PROVISIONAL** (patrones y mensajes) a partir de fuentes públicas | Signos de alarma públicos (MinSalud, OPS, AIEPI) | **Validación clínica obligatoria** antes de usar con usuarios ([solicitud](../01-especificacion/solicitud-validacion-alarmas.md)); la decisión final es del equipo clínico | Equipo clínico |
 | Decisiones de arquitectura y stack | **No delegable** (la IA propone opciones) | — | ADR firmado por el equipo | Todo el equipo |

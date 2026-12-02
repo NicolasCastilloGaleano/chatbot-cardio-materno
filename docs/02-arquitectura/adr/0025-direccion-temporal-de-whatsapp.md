@@ -1,16 +1,17 @@
-# ADR 0023: Dirección temporal de WhatsApp mientras hay un caso abierto
+# ADR 0025: Dirección temporal de WhatsApp mientras hay un caso abierto
 
 - **Estado:** Propuesto (2026-11-22). La decisión de producto la tomó Santiago Silva; falta la revisión del equipo
 - **Fecha:** 2026-11-22
 - **Decisores:** equipo del proyecto. La IA propone; el equipo decide (AGENTS.md §5)
 - **Modifica:** ADR 0015 (solo se guarda el HMAC del número; el número vive solo en memoria)
-- **Relacionado:** ADR 0014 (canal WhatsApp), ADR 0022 (escalamiento al profesional)
-- **Historia:** HU-16 (B-037)
+- **Relacionado:** ADR 0014 (canal WhatsApp), ADR 0024 (escalamiento al profesional)
+- **Historia:** HU-19 (B-043)
+- **Renumeración (2026-11-28):** se escribió como ADR 0023 en la rama de Santiago; al integrarla con la rama de Juan, que ya usaba ese número, pasó a ADR 0025. La historia pasó de HU-16 a HU-19 y el ítem del backlog de B-037 a B-043.
 
 ## Contexto
 Hoy el número de WhatsApp de la persona (`wa_id`) solo existe en memoria mientras se atiende su mensaje (`IncomingMessage.reply_to`). En la base se guarda un HMAC con `USER_ID_HASH_SECRET`, que no se puede revertir. Así, el sistema solo puede responder a un mensaje que acaba de llegar.
 
-Con el escalamiento (ADR 0022), el profesional responde minutos u horas después, cuando el mensaje de la persona ya se procesó. Sin una dirección guardada, esa respuesta no tiene a dónde ir.
+Con el escalamiento (ADR 0024), el profesional responde minutos u horas después, cuando el mensaje de la persona ya se procesó. Sin una dirección guardada, esa respuesta no tiene a dónde ir.
 
 WhatsApp permite mensajes libres solo dentro de las **24 h** siguientes al último mensaje de la persona. Después exige plantillas aprobadas por Meta, que el proyecto no tiene.
 
@@ -22,7 +23,7 @@ WhatsApp permite mensajes libres solo dentro de las **24 h** siguientes al últi
 5. **El HMAC sigue siendo la identidad** de la persona (ADR 0015). La dirección temporal solo sirve para entregar mensajes del profesional.
 6. **Sin dependencias nuevas.** No se cifra con una clave propia: se decidió guardar lo mínimo, por el menor tiempo, en lugar de agregar manejo de claves. La protección de la base (archivo local, fuera del repositorio) es la misma de hoy.
 
-## Implementación (fase 4 de la HU-16, 2026-11-22)
+## Implementación (fase 4 de la HU-19, 2026-11-22)
 - **Esquema v4:** `case_addresses` (caso, persona, `reply_to`, actualización) y `clinician_outbox` (mensajes del profesional pendientes de envío).
 - **Cuándo se guarda:** solo si el caso está abierto y la persona recibió el aviso (`notified = 1`); un caso en modo `observar` nunca guarda la dirección. El vencimiento es el del caso, que cada mensaje de la persona renueva.
 - **Cuándo se borra:** en cada vuelta del reenvío, la dirección de un caso cerrado o vencido se borra en cuanto no le queda nada por enviar. Lo pendiente de un caso vencido se marca `fallido` (`ventana_cerrada`).

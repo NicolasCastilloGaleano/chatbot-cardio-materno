@@ -1,4 +1,4 @@
-# Guion de verificación: escalamiento al profesional de salud (HU-16)
+# Guion de verificación: escalamiento al profesional de salud (HU-19)
 
 *Última actualización: 2026-11-22*
 
@@ -7,7 +7,7 @@ Rama `feat/hu-16-fase1-casos` (fases 1 a 5). Se prueba todo junto en el PC de pr
 ## 1. Preparación
 1. **Respalda la base:** la interfaz migra `data/cardio_materno.db` a la versión 4 al arrancar (tablas `clinical_cases`, `case_addresses` y `clinician_outbox`). No hay vuelta atrás automática.
    ```bash
-   cp data/cardio_materno.db data/cardio_materno.antes-hu16.db
+   cp data/cardio_materno.db data/cardio_materno.antes-hu19.db
    ```
 2. En `.env`:
    ```
@@ -75,4 +75,4 @@ Debe pasar igual que antes: las alarmas y las respuestas con evidencia no cambia
 ## 6. Resultado
 - Anota en cada caso si pasó y cuánto tardó en llegar el mensaje del profesional.
 - Si algo falla, copia el mensaje, lo que se vio y la consulta a la base (sin números).
-- Con el resultado, el equipo decide si se fusiona a `main` y si el filtro 2 debe correr durante el contacto (ADR 0022).
+- Con el resultado, el equipo decide si se fusiona a `main` y si el filtro 2 debe correr durante el contacto (ADR 0024).

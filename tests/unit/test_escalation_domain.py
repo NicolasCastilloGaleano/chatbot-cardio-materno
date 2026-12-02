@@ -1,4 +1,4 @@
-"""Pruebas de las reglas del caso escalado al profesional (HU-16, ADR 0022)."""
+"""Pruebas de las reglas del caso escalado al profesional (HU-19, ADR 0024)."""
 
 from datetime import UTC, datetime, timedelta
 

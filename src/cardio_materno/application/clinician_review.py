@@ -1,9 +1,9 @@
-"""Revisión de los casos escalados por el profesional de salud (HU-16, ADR 0022).
+"""Revisión de los casos escalados por el profesional de salud (HU-19, ADR 0024).
 
 El profesional ve los casos abiertos, pide el borrador y decide: aprobarlo tal cual o
 modificarlo, o abre un contacto directo. El mensaje se guarda en el hilo de la persona con el
 rol `profesional`, nunca como del asistente. En WhatsApp, además, va a la bandeja de salida que
-envía el proceso del canal, mientras haya dirección y la ventana siga abierta (ADR 0023).
+envía el proceso del canal, mientras haya dirección y la ventana siga abierta (ADR 0025).
 """
 
 import logging

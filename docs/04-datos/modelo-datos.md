@@ -118,12 +118,119 @@ Reglas:
 - **Solo lectura en la interfaz:** `whatsapp`, `telegram` e `historico` (`domain/user.py::READ_ONLY_CHANNELS`).
 - **Auditoría:** `SqliteChatAudit` lee los mensajes de un usuario a través de todos sus hilos por *keyset* sobre `messages.seq`. Las alertas de cada turno se asocian a la respuesta por (`thread_id`, `created_at`), porque el turno registra los mensajes y sus alertas con el mismo momento.
 
-## 2.2 Esquema v3: casos escalados al profesional (HU-16, ADR 0022)
-La migración 3 crea `clinical_cases`: un caso por persona y por consulta sin evidencia, con su estado (`pendiente`, `en_contacto`, `aprobada`, `modificada`, `cerrada`, `expirada`), el resumen clínico en JSON (sin datos de identificación), los turnos sin evidencia que sumó, la apertura, el vencimiento y el cierre. Un índice único parcial impide dos casos abiertos de la misma persona. La dirección temporal de WhatsApp (ADR 0023) llega en la fase 4.
+## 2.2 Esquema v3: autorización para informes (HU-18, ADR 0023)
+La migración 3 agrega a `users` las columnas `research_consent` (`pendiente`, `aceptado`, `rechazado`) y `research_at`: la autorización aparte y opcional para contar los códigos de acceso a la atención en informes agregados. Solo agrega columnas con valor por defecto.
 
-## 2.3 Esquema v4: dirección temporal y bandeja del profesional (HU-16, ADR 0023)
-La migración 4 crea `case_addresses`, con el número de WhatsApp de una persona mientras su caso esté abierto (se borra al cerrar o vencer), y `clinician_outbox`, con los mensajes del profesional que el proceso de WhatsApp debe enviar (el texto se borra al enviarse o fallar).
+## 2.3 Esquema v4: casos escalados al profesional (HU-19, ADR 0024)
+La migración 4 crea `clinical_cases`: un caso por persona y por consulta sin evidencia, con su estado (`pendiente`, `en_contacto`, `aprobada`, `modificada`, `cerrada`, `expirada`), el resumen clínico en JSON (sin datos de identificación), los turnos sin evidencia que sumó, el borrador marcado, la apertura, el vencimiento y el cierre. Un índice único parcial impide dos casos abiertos de la misma persona.
+
+## 2.4 Esquema v5: dirección temporal y bandeja del profesional (HU-19, ADR 0025)
+La migración 5 crea `case_addresses`, con el número de WhatsApp de una persona mientras su caso esté abierto (se borra al cerrar o vencer), y `clinician_outbox`, con los mensajes del profesional que el proceso de WhatsApp debe enviar (el texto se borra al enviarse o fallar).
+
+## 2.5 Esquema v6: nota para el profesional (HU-19)
+La migración 6 agrega `clinical_cases.draft_note`: la nota del modelo solo para el profesional (posibles explicaciones, qué preguntar, qué signos descartar), que nunca se envía a la persona.
+
+> Las migraciones 3 a 6 vienen de dos ramas integradas (`chore/integracion-pruebas`): una base migrada con una sola de las dos ramas no es compatible. Antes de migrar, el programa guarda una copia `<base>.respaldo-v<N>.db`.
+
+## 2.6 Diagrama del esquema v6
+```mermaid
+erDiagram
+    USER ||--o{ CHANNEL_IDENTITY : "se identifica con"
+    USER ||--o{ THREAD : "abre (max. uno abierto)"
+    THREAD ||--o{ MESSAGE : contiene
+    THREAD ||--o{ ALERT : registra
+    USER ||--o{ INBOUND_EVENT : envia
+    USER ||--o{ OUTBOUND_MESSAGE : recibe
+    USER ||--o{ CLINICAL_CASE : "escala (max. uno abierto)"
+    THREAD ||--o{ CLINICAL_CASE : origina
+    CLINICAL_CASE ||--o| CASE_ADDRESS : "direccion temporal (WhatsApp)"
+    CLINICAL_CASE ||--o{ CLINICIAN_OUTBOX : "mensajes del profesional"
+    USER {
+        uuid id PK
+        datetime created_at
+        datetime last_seen_at
+        enum consent_status "pendiente, aceptado, rechazado"
+        datetime consent_at
+        datetime live_session_at "v2"
+        enum research_consent "v3: pendiente, aceptado, rechazado"
+        datetime research_at "v3"
+    }
+    CHANNEL_IDENTITY {
+        enum channel PK "consola, web, telegram, whatsapp, historico"
+        string channel_user_hash PK "HMAC-SHA256, nunca el telefono"
+        uuid user_id FK
+        datetime created_at
+    }
+    THREAD {
+        uuid id PK
+        uuid user_id FK
+        enum domain "materno_infantil, cardiovascular, ninguno"
+        string summary
+        enum status "abierto, cerrado"
+        datetime last_activity_at "cierre por inactividad"
+    }
+    MESSAGE {
+        int seq PK
+        uuid thread_id FK
+        enum role "user, assistant, clinician"
+        text content
+        json trace_json "evidencia, citas, verificacion, tiempos, acceso"
+        datetime created_at
+    }
+    ALERT {
+        int seq PK
+        uuid thread_id FK
+        json rule_ids_json "RN-MI-xx, RN-CV-xx"
+        enum severity "urgencia_inmediata, consulta_prioritaria"
+        enum origin "usuario, agente, agente_codigo"
+        datetime created_at
+    }
+    INBOUND_EVENT {
+        enum channel PK
+        string channel_message_id PK "deduplicacion"
+        uuid user_id FK
+        enum status "recibido, procesando, respondido, ignorado, fallido"
+        string error_code
+    }
+    OUTBOUND_MESSAGE {
+        int seq PK
+        uuid user_id FK
+        uuid thread_id FK
+        enum kind "respuesta, aviso, error, profesional"
+        string channel_message_id
+    }
+    CLINICAL_CASE {
+        uuid id PK "v4"
+        uuid user_id FK
+        uuid thread_id FK
+        enum status "pendiente, en_contacto, aprobada, modificada, cerrada, expirada"
+        bool notified
+        int gap_count
+        json snapshot_json "resumen clinico sin datos personales"
+        text draft_text "borrador marcado sin respaldo"
+        text draft_note "v6: nota solo para el profesional"
+        enum draft_status
+        datetime expires_at "24 h sin mensajes"
+        datetime closed_at
+    }
+    CASE_ADDRESS {
+        uuid case_id PK "v5, FK"
+        uuid user_id FK
+        string reply_to "wa_id: se borra al cerrar o vencer"
+        datetime updated_at
+    }
+    CLINICIAN_OUTBOX {
+        int id PK "v5"
+        uuid case_id FK
+        uuid user_id FK
+        uuid thread_id FK
+        text text "se borra al enviarse o fallar"
+        enum status "pendiente, enviado, fallido"
+        string error_code
+        datetime finished_at
+    }
+```
 
 ## 3. Pendiente
-- `MESSAGE.content_anonymized` (anonimizar antes de guardar), `ALERT.care_route` (HU-05) y el consentimiento (HU-01).
+- `ALERT.care_route` (HU-05). La minimización de identificadores (ADR 0022) y el consentimiento (HU-01, `users.consent_status`) ya están implementados.
 - Política de retención y borrado por usuario.

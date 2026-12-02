@@ -88,7 +88,7 @@ def create_web_app(web: WebSettings, database: SqliteDatabase) -> FastAPI:
 
 
 def _clinician_access(web: WebSettings, database: SqliteDatabase) -> ClinicianAccess | None:
-    """Apartado del profesional (HU-16) si hay clave; el borrador usa el modelo de respuesta."""
+    """Apartado del profesional (HU-19) si hay clave; el borrador usa el modelo de respuesta."""
     if not web.clinician_access_key:
         return None
     model = OllamaLanguageModel(load_stage_settings(os.environ, REPLY_MODEL_VARIABLE))

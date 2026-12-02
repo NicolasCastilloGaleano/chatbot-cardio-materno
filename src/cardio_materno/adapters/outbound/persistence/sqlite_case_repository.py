@@ -1,4 +1,4 @@
-"""Casos escalados a un profesional sobre SQLite (HU-16, ADR 0022).
+"""Casos escalados a un profesional sobre SQLite (HU-19, ADR 0024).
 
 El resumen clínico se guarda como JSON: no tiene datos de identificación, solo lo que ya
 guarda la traza. Un índice único impide dos casos abiertos de la misma persona.

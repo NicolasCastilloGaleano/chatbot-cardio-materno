@@ -1,4 +1,4 @@
-"""Direcciones temporales y bandeja de salida del profesional sobre SQLite (HU-16, ADR 0023).
+"""Direcciones temporales y bandeja de salida del profesional sobre SQLite (HU-19, ADR 0025).
 
 La dirección (`wa_id`) se guarda solo para un caso abierto del que la persona recibió el aviso,
 y se borra cuando el caso se cierra o vence y no le queda nada pendiente. El texto de cada

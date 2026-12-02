@@ -1,4 +1,4 @@
-"""Pruebas del contacto directo con el profesional (HU-16, ADR 0022, fase 3)."""
+"""Pruebas del contacto directo con el profesional (HU-19, ADR 0024, fase 3)."""
 
 from datetime import UTC, datetime
 

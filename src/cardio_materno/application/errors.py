@@ -44,15 +44,15 @@ class ChannelDeliveryError(Exception):
 
 
 class CaseNotFoundError(Exception):
-    """No existe un caso escalado con ese identificador (HU-16)."""
+    """No existe un caso escalado con ese identificador (HU-19)."""
 
 
 class CaseConflictError(Exception):
-    """El caso ya no admite esa acción: cambió de estado, venció o se resolvió (HU-16)."""
+    """El caso ya no admite esa acción: cambió de estado, venció o se resolvió (HU-19)."""
 
 
 class CaseChannelNotSupportedError(Exception):
-    """Todavía no se puede responder por el canal de ese caso (HU-16)."""
+    """Todavía no se puede responder por el canal de ese caso (HU-19)."""
 
 
 class DraftNotReadyError(Exception):
@@ -60,4 +60,4 @@ class DraftNotReadyError(Exception):
 
 
 class DraftRegenerationError(Exception):
-    """El modelo no pudo escribir un borrador nuevo; el caso conserva el anterior (HU-16)."""
+    """El modelo no pudo escribir un borrador nuevo; el caso conserva el anterior (HU-19)."""

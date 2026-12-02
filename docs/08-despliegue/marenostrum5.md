@@ -1,10 +1,10 @@
 # Pruebas en MareNostrum 5 (BSC)
 
-*Última actualización: 2026-11-11 (Python propio con uv y uso dentro de `salloc`)*
+*Última actualización: 2026-12-01 (Python propio con uv y uso dentro de `salloc`)*
 
 Esta guía sirve para hacer las pruebas de **consola** (y las pruebas automáticas y en vivo) en MareNostrum 5 (MN5), el supercomputador del Barcelona Supercomputing Center (BSC), en lugar del PC de pruebas. Complementa la [guía de instalación](instalacion.md) y la guía operativa de MN5 que entrega el BSC.
 
-> **Estado:** la consola funcionó en MN5 el 2026-11-08 (H100, ~57 tokens/s en el análisis después del primer turno). El cambio a un Python propio (2026-11-11) se probó con dobles. **TODO:** confirmarlo en MN5.
+> **Estado:** la consola funcionó en MN5 el 2026-11-08 (H100, ~57 tokens/s en el análisis después del primer turno). El cambio a un Python propio (2026-11-11) se probó con dobles. **Pendiente:** confirmarlo en MN5.
 
 ## Qué cambia respecto al PC de pruebas
 | | PC de pruebas | MN5 |
@@ -22,7 +22,7 @@ El primer turno de cada sesión es lento (en la prueba, el análisis tardó 33 s
 
 ## Qué no se hace en MN5
 - **WhatsApp ni ngrok:** no se conocen las reglas de red del BSC. La guía del BSC pide no abrir puertos de un servidor de LLM sin su revisión.
-- **Interfaz web (`run_web.py`):** pendiente. Para verla desde el PC haría falta un túnel SSH hasta el nodo con GPU, y la guía del BSC pide no usar redirecciones de puertos sin autorización. **TODO:** preguntar a soporte del BSC si se permite un túnel SSH a un nodo `acc` propio para un servicio que escucha solo en `127.0.0.1`.
+- **Interfaz web (`run_web.py`):** pendiente. Para verla desde el PC haría falta un túnel SSH hasta el nodo con GPU, y la guía del BSC pide no usar redirecciones de puertos sin autorización. **Pendiente:** preguntar a soporte del BSC si se permite un túnel SSH a un nodo `acc` propio para un servicio que escucha solo en `127.0.0.1`.
 - **Base de datos ni `.env` del PC de pruebas:** la carpeta del proyecto es compartida y los servidores están en España. `preparar.sh` crea un `.env` nuevo, sin los secretos de WhatsApp, y la base `data/cardio_materno.db` se crea vacía. Solo se usan datos sintéticos (ver [protección de datos](../07-gobernanza/proteccion-datos.md)).
 - **Cuentas compartidas:** según la guía del BSC, cada persona entra con su propia identidad del BSC.
 

@@ -1,10 +1,10 @@
 # Sprint 1: prototipo por consola
 
-*Última actualización: 2026-10-10*
+*Última actualización: 2026-12-01*
 
 | Campo | Valor |
 |---|---|
-| Fechas | 2026-10-09 → TODO (fin del sprint) |
+| Fechas | 2026-10-09 → 2026-10-12 (cierre de HU-02 y HU-07, según la bitácora) |
 | Objetivo | Prototipo funcional por consola para la demo: conversación con el LLM local, hilos con resumen y alarmas deterministas |
 | Equipo activo | Nicolas Castillo Galeano (desarrollo y verificación). Juan Felipe Montanchez Botina y Santiago Silva Guarnizo se unen más adelante |
 
@@ -27,15 +27,17 @@
 - `current_focus` diferido (B-014); doble filtro de alarmas con `reported_symptoms` (propuesta de Nicolas).
 
 ## Review
-TODO: fecha y asistentes. Demo prevista: conversación por consola con hilos y alarmas.
+No se registraron la fecha ni los asistentes. El 2026-10-12, Nicolas Castillo Galeano verificó en el PC de pruebas el prototipo por consola, con hilos, alarmas y respuestas verificadas (bitácora).
 
 ## Retrospectiva (la completa el equipo)
+> Respuestas tomadas de la bitácora el 2026-12-01. No hay un acta de la reunión; el equipo debe revisarlas.
+
 > Los lineamientos piden revisar explícitamente qué usos de IA funcionaron, cuáles generaron riesgo y qué se ajustará.
 
 | Pregunta | Respuesta |
 |---|---|
-| ¿Qué usos de IA funcionaron bien? | TODO |
-| ¿Qué usos de IA generaron riesgo o retrabajo? | TODO |
-| ¿Qué ajustaremos en el siguiente sprint? | TODO |
+| ¿Qué usos de IA funcionaron bien? | Generar código, pruebas y documentación por incrementos, con una verificación en cada uno. Comparar modelos con los mismos casos ayudó a elegirlos (ADR 0011) |
+| ¿Qué usos de IA generaron riesgo o retrabajo? | Las pruebas manuales encontraron alarmas coloquiales sin detectar, consejos sin respaldo y avisos suavizados. El catálogo de alarmas se redactó con IA y sigue sin validación clínica |
+| ¿Qué ajustaremos en el siguiente sprint? | Se agregaron la verificación de cada frase con abstención (ADR 0010) y los códigos cerrados de alarma (ADR 0012), y se probó con el modelo real |
 
 Insumos sugeridos (de la bitácora): la IA generó código, pruebas y documentación con verificación humana en cada incremento. El hook documental mantuvo el CHANGELOG y la bitácora al día. La primera auditoría encontró desactualizaciones menores en los README y la falta de CI, y ya se corrigieron.

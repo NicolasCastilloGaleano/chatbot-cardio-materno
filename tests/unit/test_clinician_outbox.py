@@ -1,4 +1,4 @@
-"""Pruebas del reenvío por WhatsApp de los mensajes del profesional (HU-16, ADR 0023, fase 4)."""
+"""Pruebas del reenvío por WhatsApp de los mensajes del profesional (HU-19, ADR 0025, fase 4)."""
 
 import sqlite3
 import threading

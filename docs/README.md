@@ -38,5 +38,5 @@ Los informes de validación (§3.4) y el business case (§3.7) se añadirán com
 
 ## Convenciones de documentos
 - Markdown y diagramas en **Mermaid** (se renderizan en GitHub). El BPMN va en `.bpmn` (editable en https://demo.bpmn.io) con una exportación `.svg` al lado.
-- Lo pendiente se marca con `TODO:`.
+- Lo pendiente se marca con `Pendiente:` y se indica qué falta.
 - Cada documento empieza con *Última actualización: AAAA‑MM‑DD*.

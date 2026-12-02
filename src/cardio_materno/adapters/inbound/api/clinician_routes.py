@@ -1,4 +1,4 @@
-"""Apartado del profesional de salud en la interfaz local (HU-16, ADR 0022).
+"""Apartado del profesional de salud en la interfaz local (HU-19, ADR 0024).
 
 Toda ruta de la API exige el encabezado `X-Clinician-Key` con la clave del `.env`
 (`CLINICIAN_ACCESS_KEY`), comparada en tiempo constante. Sin clave configurada, el apartado no
@@ -124,7 +124,7 @@ def add_reply_routes(app: FastAPI, review: ClinicianReview, guard: Any) -> None:
 
 
 def add_contact_routes(app: FastAPI, review: ClinicianReview, guard: Any) -> None:
-    """Registra las rutas del contacto directo (fase 3 de la HU-16).
+    """Registra las rutas del contacto directo (fase 3 de la HU-19).
 
     Args:
         app: Aplicación FastAPI.

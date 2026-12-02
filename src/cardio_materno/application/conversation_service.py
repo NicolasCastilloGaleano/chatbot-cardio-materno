@@ -180,7 +180,7 @@ ANSWERED_CONTEXT = (
     "la que más ayude a afinar el caso:\n{answer}"
 )
 
-# Ventana de un caso escalado: la de WhatsApp para mensajes libres (ADR 0023).
+# Ventana de un caso escalado: la de WhatsApp para mensajes libres (ADR 0025).
 DEFAULT_ESCALATION_WINDOW = timedelta(hours=24)
 
 logger = logging.getLogger(__name__)
@@ -233,7 +233,7 @@ class ConversationPorts:
         repository: Repositorio de hilos.
         retriever: Buscador de evidencia (nulo si el RAG está desactivado).
         selector: Modelo del selector de evidencia (HU-13); None usa el de respuesta.
-        cases: Casos de la persona para el escalamiento al profesional (HU-16); None si
+        cases: Casos de la persona para el escalamiento al profesional (HU-19); None si
             el canal no lo admite.
     """
 
@@ -267,7 +267,7 @@ class ConversationConfig:
         urgent_guidance: Si se orienta después del aviso de una urgencia (ADR 0021).
         care_access: Catálogo de datos de acceso (ADR 0023); None si la regla está apagada.
         care_access_activation: Cómo participa la regla de acceso (`CARE_ACCESS_MODE`).
-        escalation: Cómo participa el escalamiento al profesional (HU-16, ADR 0022).
+        escalation: Cómo participa el escalamiento al profesional (HU-19, ADR 0024).
         escalation_window: Ventana desde el último mensaje hasta que el caso vence.
         clock: Fuente de la fecha y hora (se reemplaza en las pruebas).
         new_id: Generador de identificadores de hilo (se reemplaza en las pruebas).
@@ -327,7 +327,7 @@ class TurnResult:
         out_of_scope: True si el mensaje se descartó por estar fuera de alcance (no se registra).
         urgent_guidance: Orientación que el canal puede pedir después de entregar el aviso.
         escalated_case_id: Caso del profesional que abrió o sumó el turno, o al que se
-            desvió el mensaje en contacto directo (HU-16).
+            desvió el mensaje en contacto directo (HU-19).
         relayed: True si el mensaje fue al profesional en contacto directo y el asistente
             no respondió (la respuesta está vacía, salvo el aviso de una alarma).
     """
@@ -951,7 +951,7 @@ class ConversationService:
         by_code = policy.evaluate_codes(analysis.reported_signs, exclude)
         return tuple(d for d in (by_text, by_code) if d is not None)
 
-    # --- Escalamiento al profesional (HU-16, ADR 0022) ---------------------------------
+    # --- Escalamiento al profesional (HU-19, ADR 0024) ---------------------------------
 
     def _escalate(self, outcome: TurnOutcome) -> tuple[TurnOutcome, Gap | None]:
         """Reconoce el vacío que escala y, en modo activo, pone el aviso de espera."""
@@ -984,7 +984,7 @@ class ConversationService:
         return replace(result, escalated_case_id=case.id)
 
     def _contact_case(self) -> ClinicalCase | None:
-        """Caso en contacto directo de la persona, si lo hay (fase 3 de la HU-16)."""
+        """Caso en contacto directo de la persona, si lo hay (fase 3 de la HU-19)."""
         cases = self._ports.cases
         case = cases.open_case() if cases is not None else None
         return case if case is not None and case.status is CaseStatus.IN_CONTACT else None

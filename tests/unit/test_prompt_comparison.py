@@ -233,6 +233,6 @@ def test_v9_only_adds_to_v8_what_the_catalog_defines() -> None:
 
     v8, v9 = analysis_prompt(policy, None), analysis_prompt(policy, catalog)
 
-    # Medida usada en el ADR 0023 para estimar el riesgo de llenar la ventana de contexto.
+    # Medida usada en el ADR 0025 para estimar el riesgo de llenar la ventana de contexto.
     assert 3000 < len(v9) - len(v8) < 4500
     assert all(code in v9 and code not in v8 for code in catalog.codes)

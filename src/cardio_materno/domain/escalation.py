@@ -1,8 +1,8 @@
-"""Caso escalado a un profesional de salud cuando no hay evidencia (HU-16, ADR 0022).
+"""Caso escalado a un profesional de salud cuando no hay evidencia (HU-19, ADR 0024).
 
 Reglas puras: estados del caso, transiciones permitidas y vencimiento. Un caso abierto
 (`pendiente` o `en_contacto`) vence a las 24 h del último mensaje de la persona, porque
-WhatsApp solo permite mensajes libres dentro de esa ventana (ADR 0023).
+WhatsApp solo permite mensajes libres dentro de esa ventana (ADR 0025).
 """
 
 from dataclasses import dataclass, replace
@@ -148,13 +148,13 @@ def open_case(
 def with_new_gap(case: ClinicalCase, now: datetime, window: timedelta) -> ClinicalCase:
     """Suma un turno sin evidencia al caso abierto y renueva su vencimiento.
 
-    Un mensaje nuevo de la persona reinicia la ventana de WhatsApp (ADR 0023).
+    Un mensaje nuevo de la persona reinicia la ventana de WhatsApp (ADR 0025).
     """
     return replace(case, gap_count=case.gap_count + 1, expires_at=now + window)
 
 
 def renewed(case: ClinicalCase, now: datetime, window: timedelta) -> ClinicalCase:
-    """Renueva el vencimiento con un mensaje nuevo de la persona (contacto directo, ADR 0023)."""
+    """Renueva el vencimiento con un mensaje nuevo de la persona (contacto directo, ADR 0025)."""
     return replace(case, expires_at=now + window)
 
 

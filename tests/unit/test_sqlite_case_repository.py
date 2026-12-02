@@ -1,4 +1,4 @@
-"""Pruebas de los casos escalados sobre SQLite (HU-16, ADR 0022)."""
+"""Pruebas de los casos escalados sobre SQLite (HU-19, ADR 0024)."""
 
 import sqlite3
 from collections.abc import Iterator

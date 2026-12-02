@@ -1,4 +1,4 @@
-"""Escalamiento al profesional de salud de los turnos sin evidencia (HU-16, ADR 0022).
+"""Escalamiento al profesional de salud de los turnos sin evidencia (HU-19, ADR 0024).
 
 Un turno escala cuando es un vacío de la HU-15 (`gaps.gap_of`: la abstención por falta de
 información o el cierre honesto) y no hubo alarma: las alarmas salen siempre de inmediato y
@@ -19,7 +19,7 @@ from cardio_materno.application.grounded_reply import (
 from cardio_materno.domain.escalation import CaseSnapshot
 from cardio_materno.domain.trace import ReplyTrace
 
-# Plantillas pendientes de revisión clínica (ADR 0022).
+# Plantillas pendientes de revisión clínica (ADR 0024).
 WAITING_TEXT = (
     "Tu consulta fue enviada a un profesional de salud, que te responderá en este mismo chat. "
     "Si los síntomas empeoran o aparece algo nuevo que te preocupe, acude de inmediato a un "

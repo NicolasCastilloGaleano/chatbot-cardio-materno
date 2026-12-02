@@ -1,6 +1,6 @@
 # Documento de arquitectura
 
-*Última actualización: 2026-10-12 (HU-08)*
+*Última actualización: 2026-12-01 (HU-08)*
 
 ## 1. Patrón arquitectónico
 **Arquitectura hexagonal (puertos y adaptadores) en un monolito modular.** Justificación en [ADR 0001](adr/0001-arquitectura-hexagonal.md).
@@ -80,12 +80,12 @@ sequenceDiagram
 | `ThreadRepository` (`application/ports/thread_repository.py`) | Persistir hilos y mensajes (con `thread_id`) | ✅ `JsonFileThreadRepository` (`adapters/outbound/persistence/`, [ADR 0006](adr/0006-hilos-conversacionales-con-resumen.md)) para consola y web; ✅ `SqliteThreadRepository`, acotado a un usuario ([ADR 0015](adr/0015-persistencia-sqlite-y-usuarios.md)). Los dos cumplen el mismo contrato (`test_thread_repository_contract.py`) |
 | `UserThreadStore` (`application/ports/user_thread_store.py`) | Hilo abierto de cada usuario (con su última actividad) y su repositorio acotado | ✅ `SqliteUserThreadStore` (ADR 0015) |
 | `UserDirectory` (`application/ports/user_directory.py`) | Usuarios y su identidad seudonimizada por canal | ✅ `SqliteUserDirectory` (ADR 0015) |
-| `CaseStore` / `CaseRepository` (`application/ports/case_repository.py`) | Casos de cada persona escalados al profesional de salud: el caso abierto y guardar (HU-16) | ✅ `SqliteCaseStore` ([ADR 0022](adr/0022-escalamiento-al-profesional-de-salud.md)) |
-| `CaseAddressBook`, `ClinicianOutbox` y `OutboxQueue` (`application/ports/clinician_outbox.py`) | Dirección temporal de WhatsApp de un caso y bandeja de salida de los mensajes del profesional, que envía `OutboxRelay` en el proceso de WhatsApp (HU-16) | ✅ `SqliteClinicianOutbox` ([ADR 0023](adr/0023-direccion-temporal-de-whatsapp.md)) |
-| `CaseInbox` (`application/ports/case_inbox.py`) | Casos de todas las personas para el profesional: abiertos, uno por id, cambio de estado optimista y vencimiento (HU-16) | ✅ `SqliteCaseInbox` ([ADR 0022](adr/0022-escalamiento-al-profesional-de-salud.md)) |
+| `CaseStore` / `CaseRepository` (`application/ports/case_repository.py`) | Casos de cada persona escalados al profesional de salud: el caso abierto y guardar (HU-19) | ✅ `SqliteCaseStore` ([ADR 0024](adr/0024-escalamiento-al-profesional-de-salud.md)) |
+| `CaseAddressBook`, `ClinicianOutbox` y `OutboxQueue` (`application/ports/clinician_outbox.py`) | Dirección temporal de WhatsApp de un caso y bandeja de salida de los mensajes del profesional, que envía `OutboxRelay` en el proceso de WhatsApp (HU-19) | ✅ `SqliteClinicianOutbox` ([ADR 0025](adr/0025-direccion-temporal-de-whatsapp.md)) |
+| `CaseInbox` (`application/ports/case_inbox.py`) | Casos de todas las personas para el profesional: abiertos, uno por id, cambio de estado optimista y vencimiento (HU-19) | ✅ `SqliteCaseInbox` ([ADR 0024](adr/0024-escalamiento-al-profesional-de-salud.md)) |
 | `ChatAudit` (`application/ports/chat_audit.py`) | Leer los chats de todos los canales para auditarlos: lista por canal, páginas por *keyset* sobre `seq`, alertas por turno y mensajes en proceso | ✅ `SqliteChatAudit` ([ADR 0016](adr/0016-auditoria-multicanal-y-chats-por-usuario.md)) |
 | `ChannelLog` (`application/ports/channel_log.py`) | Deduplicar mensajes del canal y auditar lo recibido y enviado, sin texto | ✅ `SqliteChannelLog` (ADR 0014 y 0015) |
-| `AlertNotifier` | Notificar alertas al equipo de salud | TODO (hoy las alertas solo se registran en el hilo vía `ThreadRepository.append_alert`) |
+| `AlertNotifier` | Notificar alertas al equipo de salud | Sin implementar (B-016). Las alertas se registran con `ThreadRepository.append_alert` y se ven en la bandeja de `/equipo` |
 
 ## 4.1 Estado implementado (HU-00, HU-06, HU-03/04, HU-02, HU-08; prototipo técnico)
 El flujo puede entrar por consola o por la interfaz web local y comparte `ConversationService` → filtro 1 → **llamada de análisis (sin evidencia)** → filtro 2 → **RAG** → **llamada de respuesta (con evidencia)** → **verificación determinista del respaldo**. Sin evidencia suficiente no hay llamada de respuesta (abstención fija). Reglas de alarma PROVISIONALES (R-09).
@@ -178,4 +178,4 @@ flowchart TB
     APP --> DB
     APP --> IDX
 ```
-TODO: definir el entorno de pruebas (servidor, HTTPS, dominio).
+**Entorno actual:** PC de pruebas con Ubuntu y Ollama. WhatsApp llega por el túnel HTTPS de ngrok y la web solo funciona en el mismo equipo. Pendiente: servidor permanente, dominio propio y Docker Compose.
